@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Master Course – Tamil</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --surface: #111827;
+    --card: #1a2236;
+    --border: #1f2d45;
+    --accent: #00c6ff;
+    --accent2: #ff6b35;
+    --accent3: #a78bfa;
+    --gold: #fbbf24;
+    --green: #10b981;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --font-main: 'Baloo Tamma 2', 'Noto Sans Tamil', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG effect */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,198,255,0.07) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0a0f1e 0%, #0d1b33 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px 16px;
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+  .header-top {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+  }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 800; color: #000;
+    flex-shrink: 0;
+  }
+  .header-title { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
+  .header-title span { color: var(--accent); }
+  .header-sub { font-size: 0.72rem; color: var(--muted); }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: var(--border);
+    border-radius: 99px;
+    height: 6px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+  .progress-label {
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 4px;
+    text-align: right;
+  }
+
+  /* PHASE TABS */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .tab.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+  }
+  .tab.done { border-color: var(--green); color: var(--green); }
+
+  /* CONTENT */
+  .content { padding: 20px 16px 120px; max-width: 700px; margin: 0 auto; }
+
+  /* DAY CARD */
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+  .day-header {
+    padding: 18px 20px 14px;
+    display: flex; align-items: flex-start; gap: 14px;
+    cursor: pointer;
+  }
+  .day-badge {
+    flex-shrink: 0;
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 0.6rem; font-weight: 700;
+    line-height: 1.2;
+  }
+  .day-badge .num { font-size: 1.2rem; font-weight: 800; }
+  .day-meta { flex: 1; }
+  .day-title { font-size: 1rem; font-weight: 700; margin-bottom: 3px; }
+  .day-subtitle { font-size: 0.75rem; color: var(--muted); }
+  .day-toggle {
+    color: var(--muted); font-size: 1.1rem;
+    transition: transform 0.3s;
+  }
+  .day-toggle.open { transform: rotate(180deg); }
+
+  .day-body { display: none; padding: 0 20px 20px; }
+  .day-body.open { display: block; }
+
+  /* STORY BOX */
+  .story-box {
+    background: linear-gradient(135deg, rgba(0,198,255,0.07), rgba(167,139,250,0.07));
+    border: 1px solid rgba(0,198,255,0.2);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+  .story-box .story-icon { font-size: 1.3rem; margin-bottom: 6px; display: block; }
+
+  /* LESSON BLOCKS */
+  .lesson-block {
+    margin-bottom: 16px;
+  }
+  .lesson-block h3 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .lesson-block p, .lesson-block li {
+    font-size: 0.82rem;
+    line-height: 1.75;
+    color: #c5d0e0;
+    margin-bottom: 4px;
+  }
+  .lesson-block ul { padding-left: 18px; }
+
+  /* EXAMPLE BOX */
+  .example-box {
+    background: rgba(251,191,36,0.07);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 0.8rem;
+    line-height: 1.65;
+  }
+  .example-box strong { color: var(--gold); }
+
+  /* TOOL CHIPS */
+  .tools-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0; }
+  .tool-chip {
+    padding: 4px 11px;
+    border-radius: 99px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    border: 1px solid;
+  }
+  .tool-free { background: rgba(16,185,129,0.1); border-color: var(--green); color: var(--green); }
+  .tool-paid { background: rgba(255,107,53,0.1); border-color: var(--accent2); color: var(--accent2); }
+
+  /* TASK BOX */
+  .task-box {
+    background: rgba(255,107,53,0.07);
+    border: 1.5px dashed rgba(255,107,53,0.4);
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-top: 14px;
+  }
+  .task-box .task-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--accent2);
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .task-box p { font-size: 0.8rem; line-height: 1.65; }
+
+  /* COMPLETE BTN */
+  .complete-btn {
+    margin-top: 14px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-family: var(--font-main);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .complete-btn.pending {
+    background: var(--border);
+    color: var(--muted);
+  }
+  .complete-btn.done {
+    background: linear-gradient(135deg, var(--green), #059669);
+    color: #fff;
+  }
+
+  /* DOUBT BOX */
+  .doubt-box {
+    background: rgba(167,139,250,0.07);
+    border: 1px solid rgba(167,139,250,0.25);
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-top: 14px;
+  }
+  .doubt-box p { font-size: 0.78rem; color: #a78bfa; }
+
+  /* PHASE LABEL */
+  .phase-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 24px 0 10px;
+    display: flex; align-items: center; gap: 8px;
+    color: var(--muted);
+  }
+  .phase-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(10,15,30,0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex; gap: 10px; justify-content: center;
+    z-index: 100;
+  }
+  .nav-btn {
+    flex: 1; max-width: 180px;
+    padding: 11px;
+    border-radius: 12px;
+    border: none;
+    font-family: var(--font-main);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nav-btn.primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    color: #000;
+  }
+  .nav-btn.secondary {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  /* BADGES */
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 99px; font-size: 0.68rem; font-weight: 700; }
+  .badge-beginner { background: rgba(16,185,129,0.15); color: var(--green); }
+  .badge-intermediate { background: rgba(251,191,36,0.15); color: var(--gold); }
+  .badge-advanced { background: rgba(255,107,53,0.15); color: var(--accent2); }
+  .badge-practical { background: rgba(0,198,255,0.15); color: var(--accent); }
+  .badge-freelance { background: rgba(167,139,250,0.15); color: var(--accent3); }
+
+  /* DIVIDER */
+  hr.soft { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+
+  /* WELCOME CARD */
+  .welcome-card {
+    background: linear-gradient(135deg, #0d1b33, #111827);
+    border: 1px solid rgba(0,198,255,0.25);
+    border-radius: 20px;
+    padding: 24px 20px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .welcome-card h1 { font-size: 1.5rem; font-weight: 800; line-height: 1.3; margin-bottom: 8px; }
+  .welcome-card h1 span { color: var(--accent); }
+  .welcome-card p { font-size: 0.82rem; color: #94a3b8; line-height: 1.65; }
+  .welcome-emoji { font-size: 2.5rem; margin-bottom: 10px; }
+
+  .stats-row { display: flex; gap: 10px; margin-top: 16px; }
+  .stat-box {
+    flex: 1;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .stat-box .num { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+  .stat-box .lbl { font-size: 0.65rem; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo-icon">S</div>
+    <div>
+      <div class="header-title">SEO <span>Master</span> Course</div>
+      <div class="header-sub">Zero → Freelancing · Tamil Medium</div>
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+  </div>
+  <div class="progress-label" id="progressLabel">0 / 30 days completed</div>
+</header>
+
+<div class="tabs" id="tabsRow"></div>
+
+<div class="content" id="courseContent"></div>
+
+<div class="bottom-nav">
+  <button class="nav-btn secondary" onclick="prevPhase()">← முந்தைய</button>
+  <button class="nav-btn primary" onclick="nextPhase()">அடுத்த படி →</button>
+</div>
+
+<script>
+const phases = [
+  { id: 'beginner', label: '🟢 Beginner', color: '#10b981' },
+  { id: 'intermediate', label: '🟡 Intermediate', color: '#fbbf24' },
+  { id: 'advanced', label: '🔴 Advanced', color: '#ff6b35' },
+  { id: 'practical', label: '🔵 Projects', color: '#00c6ff' },
+  { id: 'freelance', label: '🟣 Freelancing', color: '#a78bfa' },
+  { id: 'daily', label: '📅 Daily Plan', color: '#94a3b8' },
+];
+
+const days = [
+  // ── BEGINNER ──
+  {
+    phase: 'beginner',
+    day: 1,
+    title: 'SEO என்ன? ஏன் கத்துக்கணும்?',
+    subtitle: 'The Big Picture',
+    badge: 'badge-beginner',
+    story: `🧑‍💼 கதை: Ravi ஒரு Cuddalore coaching center வச்சிருக்கான். Facebook Ads போட்டாலும் students வரல. அவன் friend சொன்னான்: "SEO பண்ணு, free-ஆ students வருவாங்க!" — SEO என்ன பண்றது? அதான் இன்னிக்கு கத்துக்கோம்.`,
+    content: [
+      {
+        title: '🔍 SEO என்ன?',
+        text: `SEO = Search Engine Optimization. 
+Google-ல யாரவது "TNPSC coaching Cuddalore" search பண்ணா, உங்க website first page-ல வர வேணும் — அதை பண்றதுதான் SEO. 
+Paid ads இல்லாம, free-ஆ visitors வருவாங்க. இதுதான் SEO magic!`
+      },
+      {
+        title: '💰 SEO ஏன் important?',
+        items: [
+          'Google-ல daily 8.5 billion searches நடக்குது',
+          'First result க்கு ~30% clicks போகுது',
+          'Paid ads நிறுத்தினா traffic போகும் — SEO traffic continue ஆகும்',
+          'Freelancer-ஆ ₹20,000–₹80,000/month சம்பாரிக்கலாம்'
+        ]
+      }
+    ],
+    example: '🏪 Real Example: "Best biryani Cuddalore" search பண்ணா, ஒரு hotel first-ல வருது — அவங்க SEO பண்ணிருக்காங்க. Paid ad போடல!',
+    tools: [],
+    task: '📌 Task: Google-ல "best [உங்க town] coaching center" search பண்ணுங்க. First 3 results பாருங்க. அந்த websites எப்படி இருக்கு? Screenshot எடுங்க.'
+  },
+  {
+    phase: 'beginner',
+    day: 2,
+    title: 'Search Engine எப்படி Work ஆகுது?',
+    subtitle: 'Crawling, Indexing, Ranking',
+    badge: 'badge-beginner',
+    story: `📚 கதை: Priya ஒரு library-ல work பண்றா. New book வந்தா, அவ கவர் படிக்கா, summary எழுதுவா, shelf-ல வக்கா. யாரோ "maths book" கேட்டா, best book கொடுப்பா. Google-உம் இப்படித்தான் work பண்றது!`,
+    content: [
+      {
+        title: '🕷️ Step 1: Crawling',
+        text: 'Google-ஓட "Googlebot" என்னும் robot internet-ல எல்லா websites-ஐயும் visit பண்ணுது. Link follow பண்ணி page-க்கு page போகுது.'
+      },
+      {
+        title: '📂 Step 2: Indexing',
+        text: 'Visit பண்ணின page-ஓட content, images எல்லாத்தையும் Google-ஓட database-ல store பண்ணுது. Index-ல இல்லன்னா search-ல வராது!'
+      },
+      {
+        title: '🏆 Step 3: Ranking',
+        text: 'யாரோ search பண்ணா, 200+ factors பாத்து Google decide பண்ணுது — யார் first வரணும்னு. Content quality, backlinks, speed எல்லாம் factor.'
+      }
+    ],
+    example: '🔎 Check பண்ணுங்க: site:yourwebsite.com — இந்த command Google-ல type பண்ணா, உங்க website indexed ஆச்சான்னு தெரியும்!',
+    tools: [
+      { name: 'Google Search Console', type: 'free' },
+      { name: 'Google', type: 'free' }
+    ],
+    task: '📌 Task: Google-ல "site:google.com" type பண்ணுங்க. எத்தனை pages indexed ஆச்சுன்னு பாருங்க. பிறகு உங்களுக்கு தெரிஞ்ச ஒரு website-ஐ try பண்ணுங்க.'
+  },
+  {
+    phase: 'beginner',
+    day: 3,
+    title: 'Keyword என்ன? Types என்ன?',
+    subtitle: 'SEO-ஓட ஆத்மா',
+    badge: 'badge-beginner',
+    story: `🛒 கதை: Murugan Cuddalore market-ல கடை வச்சிருக்கான். "Saree" கடை. ஆனா வாங்கற ஆளுங்க "silk saree Cuddalore" "wedding saree cheap" search பண்றாங்க. Murugan அந்த words use பண்ணா — customers வருவாங்க. அந்த words = Keywords!`,
+    content: [
+      {
+        title: '🎯 Keyword Types',
+        items: [
+          '📢 Short-tail: "saree" — high search, high competition',
+          '🎯 Long-tail: "silk saree shop Cuddalore below 2000" — less search, easy to rank, HIGH conversion',
+          '💡 LSI Keywords: Main keyword-க்கு related words (e.g., saree → blouse, draping, fabric)',
+          '📍 Local Keywords: "near me", city name add பண்றது'
+        ]
+      },
+      {
+        title: '🔥 Keyword Intent (மிக முக்கியம்!)',
+        items: [
+          '🔍 Informational: "TNPSC exam date 2025" — கத்துக்க search',
+          '🛒 Transactional: "buy TNPSC study material online" — வாங்க ready',
+          '📍 Navigational: "TNPSC official website" — specific site போக'
+        ]
+      }
+    ],
+    example: '💡 Real: "TNPSC Group 4 maths questions Tamil" — இது long-tail keyword. Search volume குறைஞ்சாலும், search பண்றவங்க exact exam preparation-ல இருக்காங்க. Convert ஆவாங்க!',
+    tools: [
+      { name: 'Google Autocomplete', type: 'free' },
+      { name: 'Answer The Public', type: 'free' },
+      { name: 'Ubersuggest (limited)', type: 'free' }
+    ],
+    task: '📌 Task: Google-ல "TNPSC" type பண்ணி autocomplete பாருங்க. வரும் suggestions எல்லாம் list பண்ணுங்க — அவை எல்லாம் keywords!'
+  },
+  {
+    phase: 'beginner',
+    day: 4,
+    title: 'On-Page vs Off-Page SEO',
+    subtitle: 'Two Pillars of SEO',
+    badge: 'badge-beginner',
+    story: `🏠 கதை: உங்க வீட்டை பத்தி யோசிங்க. On-Page SEO = வீட்டுக்குள்ள clean பண்றது, paint அடிக்கறது, furniture வக்கறது. Off-Page SEO = வெளியே உங்க பக்கத்து வீட்டுக்காரங்க உங்களை recommend பண்றது, உங்க reputation build ஆகுது.`,
+    content: [
+      {
+        title: '📄 On-Page SEO — உங்க website-ல நீங்க பண்றது',
+        items: [
+          'Title tag optimize பண்றது',
+          'Content-ல keywords சரியா வக்கறது',
+          'Images-க்கு alt text குடுக்கறது',
+          'URL structure clean-ஆ வக்கறது',
+          'Internal links add பண்றது'
+        ]
+      },
+      {
+        title: '🌐 Off-Page SEO — வெளியே நடக்கறது',
+        items: [
+          'Other websites உங்களை link பண்றது (Backlinks)',
+          'Social media mentions',
+          'Google Business Profile',
+          'Online reviews'
+        ]
+      },
+      {
+        title: '⚙️ Technical SEO — Background-ல நடக்கறது',
+        items: [
+          'Website speed (3 sec-ல load ஆகணும்)',
+          'Mobile friendly-ஆ இருக்கணும்',
+          'HTTPS (secure)',
+          'Sitemap submit பண்றது'
+        ]
+      }
+    ],
+    example: '🎯 Priority: New website-க்கு On-Page first perfect பண்ணுங்க, பிறகு Off-Page. Technical errors இருந்தா எந்த SEO-உம் work ஆகாது!',
+    tools: [],
+    task: '📌 Task: உங்க favorite website-ஓட title-ஐ பாருங்க (browser tab-ல இருக்கும்). URL பாருங்க. இவை clean-ஆ இருக்கா? Note பண்ணுங்க.'
+  },
+
+  // ── INTERMEDIATE ──
+  {
+    phase: 'intermediate',
+    day: 5,
+    title: 'Keyword Research — Full Process',
+    subtitle: 'Free Tools-ல எப்படி Research பண்றது',
+    badge: 'badge-intermediate',
+    story: `🕵️ கதை: Detective Senthil ஒரு case எடுக்கும் முன்னாடி clues collect பண்ணுவான். Keyword research-உம் அப்படித்தான் — எந்த keywords-க்கு rank பண்ணலாம்னு investigate பண்றோம்.`,
+    content: [
+      {
+        title: '📊 Keyword Research Process (Step by Step)',
+        items: [
+          'Step 1: Seed keyword எழுது ("TNPSC", "digital marketing")',
+          'Step 2: Google Autocomplete → related terms collect',
+          'Step 3: "People also ask" section note பண்ணு',
+          'Step 4: Competitor sites-ல என்ன keywords use பண்றாங்கன்னு பாரு',
+          'Step 5: Search volume + difficulty check பண்ணு',
+          'Step 6: Final list — easy to rank, good traffic keywords select'
+        ]
+      },
+      {
+        title: '🛠️ Free Keyword Tools',
+        items: [
+          'Google Keyword Planner — search volume exact data',
+          'Ubersuggest — keyword ideas + difficulty score',
+          'Answer The Public — question-based keywords',
+          'Google Trends — trending keywords பாக்கலாம்',
+          'KeywordSheeter.com — bulk keywords free-ஆ'
+        ]
+      }
+    ],
+    example: '💡 Real Example: "TNPSC Group 4" → Autocomplete → "TNPSC Group 4 syllabus Tamil", "TNPSC Group 4 previous year questions", "TNPSC Group 4 maths tips" — இவை எல்லாம் target பண்ணலாம்!',
+    tools: [
+      { name: 'Google Keyword Planner', type: 'free' },
+      { name: 'Ubersuggest', type: 'free' },
+      { name: 'Ahrefs', type: 'paid' },
+      { name: 'SEMrush', type: 'paid' }
+    ],
+    task: '📌 Task: Ubersuggest.com-ல போங்க. "TNPSC maths" type பண்ணுங்க. Top 5 keywords-ஓட Search Volume + SEO Difficulty note பண்ணுங்க.'
+  },
+  {
+    phase: 'intermediate',
+    day: 6,
+    title: 'Competitor Analysis',
+    subtitle: 'என்ன போட்டியாளங்க பண்றாங்க?',
+    badge: 'badge-intermediate',
+    story: `⚽ கதை: Cricket match-ல play பண்றதுக்கு முன்னாடி, opponent team-ஓட bowling-ஐ study பண்றோம். Competitor analysis-உம் அப்படித்தான் — competitors என்ன பண்றாங்கன்னு கத்துக்கி, better பண்ணுவோம்.`,
+    content: [
+      {
+        title: '🔍 Competitors எப்படி find பண்றது?',
+        items: [
+          'Target keyword Google-ல search பண்ணு',
+          'First page-ல வர்ற websites = உங்க competitors',
+          'Their top pages, backlinks, keywords analyze பண்ணு'
+        ]
+      },
+      {
+        title: '📋 என்ன Analyze பண்றது?',
+        items: [
+          'Their top performing keywords',
+          'Content length (word count)',
+          'Backlink count + sources',
+          'Page speed (PageSpeed Insights-ல check)',
+          'On-page SEO elements (title, headings)',
+          'Content freshness (எப்போ update பண்ணாங்க?)'
+        ]
+      }
+    ],
+    example: '🎯 Shortcut: Ubersuggest-ல competitor URL paste பண்ணுங்க — அவங்க top keywords, traffic எல்லாம் free-ஆ தெரியும்!',
+    tools: [
+      { name: 'Ubersuggest', type: 'free' },
+      { name: 'SimilarWeb', type: 'free' },
+      { name: 'SEOquake (Chrome)', type: 'free' },
+      { name: 'Ahrefs', type: 'paid' }
+    ],
+    task: '📌 Task: "TNPSC maths preparation" search பண்ணுங்க. First result website-ஐ Ubersuggest-ல analyze பண்ணுங்க. அவங்க top 3 keywords note பண்ணுங்க.'
+  },
+  {
+    phase: 'intermediate',
+    day: 7,
+    title: 'On-Page SEO — Full Checklist',
+    subtitle: 'Title, Meta, URL, Content, Images',
+    badge: 'badge-intermediate',
+    story: `🍳 கதை: Chef Kavitha ஒரு dish cook பண்ணும்போது, ஒவ்வொரு ingredient-உம் correct proportion-ல போடுவா. On-Page SEO-வும் அப்படித்தான் — ஒவ்வொரு element-உம் சரியா இருந்தா, Google அந்த page-ஐ love பண்ணும்!`,
+    content: [
+      {
+        title: '📝 Title Tag (மிக முக்கியம்!)',
+        items: [
+          '50–60 characters-ல இருக்கணும்',
+          'Primary keyword first-ல வரணும்',
+          'Click பண்ண tempt ஆகற மாதிரி இருக்கணும்',
+          'Example: "TNPSC Group 4 Maths Questions 2024 | Tamil Free PDF"'
+        ]
+      },
+      {
+        title: '📋 Meta Description',
+        items: [
+          '150–160 characters',
+          'Keyword include பண்ணு',
+          'User benefit clearly சொல்லு',
+          'Call-to-action add பண்ணு ("Download Now", "Learn Free")'
+        ]
+      },
+      {
+        title: '🔗 URL Structure',
+        items: [
+          'Short + clean: /tnpsc-maths-questions (not /page?id=123)',
+          'Keyword URL-ல இருக்கணும்',
+          'Lowercase, hyphens use பண்ணு'
+        ]
+      },
+      {
+        title: '📄 Content Optimization',
+        items: [
+          'H1 tag-ல main keyword',
+          'H2, H3 tags-ல related keywords',
+          'Keyword density: 1–2% (stuff பண்ணாத!)',
+          'Minimum 800 words (competitive topics-க்கு 1500+)',
+          'Images: alt text-ல keyword',
+          'Internal links: 2–3 related pages link பண்ணு'
+        ]
+      }
+    ],
+    example: '✅ Good Title: "TNPSC Group 4 Maths Mock Test 2024 – Tamil"\n❌ Bad Title: "Welcome to Our Website – Home Page"',
+    tools: [
+      { name: 'Yoast SEO (WordPress)', type: 'free' },
+      { name: 'RankMath (WordPress)', type: 'free' },
+      { name: 'Screaming Frog (500 pages)', type: 'free' }
+    ],
+    task: '📌 Task: உங்க favorite blog post-ஓட Title, Meta, URL-ஐ analyze பண்ணுங்க. Keyword இருக்கா? 60 chars-ல இருக்கா? Note பண்ணுங்க.'
+  },
+  {
+    phase: 'intermediate',
+    day: 8,
+    title: 'Technical SEO Basics',
+    subtitle: 'Speed, Mobile, Indexing',
+    badge: 'badge-intermediate',
+    story: `🏎️ கதை: Racing car-க்கு engine powerful-ஆ இருந்தாலும், tyre flat-ஆ இருந்தா race win பண்ண முடியாது. Technical SEO-வும் அப்படித்தான் — background errors fix பண்ணாட்டி, மத்த எல்லா SEO-உம் waste!`,
+    content: [
+      {
+        title: '⚡ Site Speed',
+        items: [
+          'Target: 3 seconds-க்குள் load ஆகணும்',
+          'Images compress பண்ணு (TinyPNG use பண்ணு)',
+          'Unnecessary plugins/scripts remove பண்ணு',
+          'CDN use பண்ணு (Cloudflare — free)',
+          'Google PageSpeed Insights-ல score 70+ target'
+        ]
+      },
+      {
+        title: '📱 Mobile Friendliness',
+        items: [
+          'Responsive design — phone-ல சரியா தெரியணும்',
+          'Google Mobile-Friendly Test use பண்ணு',
+          'Font size 16px minimum',
+          'Buttons click பண்ண easy-ஆ இருக்கணும்'
+        ]
+      },
+      {
+        title: '📋 Indexing',
+        items: [
+          'Google Search Console-ல website add பண்ணு',
+          'Sitemap.xml create + submit பண்ணு',
+          'Robots.txt file check பண்ணு (important pages block ஆகல?)',
+          'Broken links (404 errors) fix பண்ணு'
+        ]
+      }
+    ],
+    example: '🔍 Check Now: pagespeed.web.dev-ல உங்க website URL paste பண்ணுங்க. Score என்ன வருது? 50-க்கும் கீழ இருந்தா உடனே fix பண்ணணும்!',
+    tools: [
+      { name: 'Google PageSpeed Insights', type: 'free' },
+      { name: 'Google Search Console', type: 'free' },
+      { name: 'Mobile-Friendly Test', type: 'free' },
+      { name: 'TinyPNG', type: 'free' }
+    ],
+    task: '📌 Task: pagespeed.web.dev-ல உங்க website (அல்லது tnpsc-maths-pyq.netlify.app) test பண்ணுங்க. Mobile score note பண்ணுங்க.'
+  },
+
+  // ── ADVANCED ──
+  {
+    phase: 'advanced',
+    day: 9,
+    title: 'Backlink Building Strategies',
+    subtitle: 'Authority Build பண்றது எப்படி?',
+    badge: 'badge-advanced',
+    story: `🏅 கதை: Election-ல candidate-கு பல respected leaders support குடுத்தாங்கன்னா, voters trust பண்ணுவாங்க. Backlinks-உம் அப்படித்தான் — other websites உங்களை link பண்ணா, Google-க்கு signal போகுது: "இவங்க trustworthy!"`,
+    content: [
+      {
+        title: '🔗 Backlink என்ன?',
+        text: 'Other website உங்க website-ஐ link பண்றது. High authority site (like Times of India) link பண்ணா = powerful backlink.'
+      },
+      {
+        title: '📈 Backlink Building Methods',
+        items: [
+          '✍️ Guest Blogging: Others blogs-ல article எழுதி, author bio-ல link வக்கறது',
+          '📋 Resource Pages: "Best TNPSC sites" list-ல உங்களை add பண்ண request',
+          '🔧 Broken Link Building: Competitor-ஓட dead links find பண்ணி, உங்க content-ஐ replacement-ஆ suggest',
+          '📣 Digital PR: News sites-ல mention ஆகறது',
+          '💬 Forum/Community: Quora, Reddit-ல helpful answers + link'
+        ]
+      },
+      {
+        title: '⚠️ Avoid பண்றவை',
+        items: [
+          'Link buying (Google penalty வரும்)',
+          'Spam directories',
+          'Private Blog Networks (PBN)'
+        ]
+      }
+    ],
+    example: '🎯 Easy Win: உங்க niche-ல "Top 10 Tamil TNPSC websites" மாதிரி articles find பண்ணுங்க. அந்த blogger-கிட்ட email பண்ணி, உங்க site add பண்ண request பண்ணுங்க. 10-ல 2–3 பேர் add பண்ணுவாங்க!',
+    tools: [
+      { name: 'Ahrefs Backlink Checker (free)', type: 'free' },
+      { name: 'Google Search Console', type: 'free' },
+      { name: 'Hunter.io (email find)', type: 'free' }
+    ],
+    task: '📌 Task: Ahrefs free backlink checker-ல உங்க competitor-ஓட URL paste பண்ணுங்க. அவங்களுக்கு link குடுக்கற top 3 sites note பண்ணுங்க.'
+  },
+  {
+    phase: 'advanced',
+    day: 10,
+    title: 'Content Strategy & Blogging SEO',
+    subtitle: 'Rank பண்ற content எப்படி எழுறது?',
+    badge: 'badge-advanced',
+    story: `📰 கதை: Newspaper editor Meena தினமும் என்ன topics readers like பண்ணுவாங்கன்னு plan பண்றா. Random-ஆ எழுதல. Content strategy-உம் அப்படித்தான் — plan பண்ணி எழுதா, results வருது!`,
+    content: [
+      {
+        title: '🗂️ Content Strategy Framework',
+        items: [
+          'Pillar Content: Main topic-ல big, comprehensive article (2000+ words)',
+          'Cluster Content: Pillar-க்கு related small articles',
+          'Example: Pillar = "TNPSC Group 4 Complete Guide", Cluster = Maths tips, GK questions, Syllabus...'
+        ]
+      },
+      {
+        title: '✍️ SEO-Friendly Article Structure',
+        items: [
+          'H1: Keyword-rich title (1 per page)',
+          'Intro: 150 words-ல problem + solution preview',
+          'H2 sections: Main points',
+          'H3 sub-sections: Details',
+          'FAQ section: "People also ask" questions answer பண்ணு',
+          'Conclusion: Summary + CTA'
+        ]
+      },
+      {
+        title: '📅 Publishing Frequency',
+        text: 'New site: Week 3 articles target. Established: Quality > Quantity. Thin content (200 words) vs 1 good 1500-word article — always choose quality!'
+      }
+    ],
+    example: '💡 Skyscraper Technique: Competitor-ஓட best article எடு. அதை 2x better, longer, updated-ஆ எழுது. அவங்களுக்கு link குடுத்தவங்களுக்கு outreach பண்ணு!',
+    tools: [
+      { name: 'Google Docs', type: 'free' },
+      { name: 'Hemingway App', type: 'free' },
+      { name: 'SurferSEO', type: 'paid' }
+    ],
+    task: '📌 Task: உங்க niche-ல ஒரு topic select பண்ணுங்க. "TNPSC [topic] in Tamil" search பண்ணுங்க. First result-ஐ read பண்ணுங்க. அதை better-ஆ எழுத என்ன add பண்ணலாம்னு note பண்ணுங்க.'
+  },
+  {
+    phase: 'advanced',
+    day: 11,
+    title: 'YouTube SEO & Local SEO',
+    subtitle: 'Video + Local Business Rank',
+    badge: 'badge-advanced',
+    story: `📺 கதை: Kumar YouTube-ல TNPSC videos போட்டான். Views வரல. Title optimize பண்ணினான், description எழுதினான் — 1 month-ல 10,000 views! Local SEO-ல Rajan-ஓட shop Google Maps-ல first வந்துச்சு. இன்னிக்கி இரண்டையும் கத்துக்கோம்!`,
+    content: [
+      {
+        title: '📺 YouTube SEO',
+        items: [
+          'Title: Keyword first (60 chars)',
+          'Description: First 2 lines-ல keyword + link (500+ words total)',
+          'Tags: 10–15 relevant tags',
+          'Thumbnail: Click-worthy (face + text)',
+          'Chapters (timestamps) add பண்ணு',
+          'Cards & End screens use பண்ணு'
+        ]
+      },
+      {
+        title: '📍 Local SEO',
+        items: [
+          'Google Business Profile — FREE-ஆ create பண்ணு',
+          'NAP consistent: Name, Address, Phone எல்லா எடத்திலும் same-ஆ இருக்கணும்',
+          'Customer reviews get பண்ணு (Google Reviews)',
+          'Local keywords: "coaching center Cuddalore", "near me"',
+          'Location pages create பண்ணு'
+        ]
+      }
+    ],
+    example: '📍 Local SEO Quick Win: Google Business Profile create பண்ணுங்க. Photos add பண்ணுங்க. 5–10 customers-கிட்ட review கேளுங்க. 1 month-ல local search-ல rank ஆகுவீங்க!',
+    tools: [
+      { name: 'Google Business Profile', type: 'free' },
+      { name: 'TubeBuddy (YouTube)', type: 'free' },
+      { name: 'VidIQ', type: 'free' }
+    ],
+    task: '📌 Task: YouTube-ல "TNPSC maths tips Tamil" search பண்ணுங்க. First video-ஓட title, description, tags analyze பண்ணுங்க (tags காண்பிக்க VidIQ Chrome extension use பண்ணுங்க).'
+  },
+
+  // ── PRACTICAL ──
+  {
+    phase: 'practical',
+    day: 12,
+    title: 'Project 1: Blog Create பண்றது',
+    subtitle: 'Step by Step — Free Tools Only',
+    badge: 'badge-practical',
+    story: `🚀 கதை: இப்போ theory போதும். Meena, Ravi, Kumar எல்லாரும் blog start பண்ணினாங்க. நீங்களும் ஒரு real blog create பண்றோம். TNPSC niche select பண்றோம்!`,
+    content: [
+      {
+        title: '🌐 Platform Options',
+        items: [
+          'Blogger.com — 100% free, easy, Google-friendly',
+          'WordPress.com — free plan available',
+          'Medium.com — quick start, built-in audience'
+        ]
+      },
+      {
+        title: '📋 Blog Setup Steps',
+        items: [
+          'Step 1: blogger.com-ல account create (Gmail போதும்)',
+          'Step 2: Blog name: "TNPSC Tamil Guide" (keyword-rich)',
+          'Step 3: Clean theme select பண்ணு (Contempo/Soho)',
+          'Step 4: About page, Contact page create',
+          'Step 5: First post draft பண்ணு'
+        ]
+      },
+      {
+        title: '✍️ First Post Topic',
+        text: '"TNPSC Group 4 Maths Syllabus 2024 – Tamil Explanation" — Long-tail keyword, informational intent, நீங்க expert ஆன topic.'
+      }
+    ],
+    example: '✅ Blog Name Formula: [Niche] + [Location or Language] + Guide/Tips/Academy. Example: "Tamil TNPSC Academy", "Cuddalore Competitive Exam Guide"',
+    tools: [
+      { name: 'Blogger.com', type: 'free' },
+      { name: 'Canva (graphics)', type: 'free' },
+      { name: 'TinyPNG', type: 'free' }
+    ],
+    task: '📌 Task: Blogger.com-ல account create பண்ணுங்க. Blog name decide பண்ணுங்க. About page எழுதுங்க. URL note பண்ணுங்க — next class-ல use ஆகும்!'
+  },
+  {
+    phase: 'practical',
+    day: 13,
+    title: 'Project 2: Website Audit',
+    subtitle: 'Problems Find பண்றது',
+    badge: 'badge-practical',
+    story: `🔬 கதை: Doctor patient-ஐ examine பண்றாரு — blood test, scan எல்லாம். Website audit-உம் அப்படித்தான். Problems find பண்ணி, fix பண்றோம்!`,
+    content: [
+      {
+        title: '🔍 Free Audit Tools',
+        items: [
+          'Ubersuggest Site Audit: ubersuggest.com → Audit',
+          'Google Search Console: Errors report',
+          'PageSpeed Insights: Speed issues',
+          'Mobile-Friendly Test: Phone compatibility',
+          'Screaming Frog (free — 500 pages): Full crawl'
+        ]
+      },
+      {
+        title: '📋 Audit Checklist',
+        items: [
+          '✅ Title tags — all pages-க்கு unique-ஆ இருக்கா?',
+          '✅ Meta descriptions — missing-ஆ இருக்கா?',
+          '✅ Broken links — 404 errors?',
+          '✅ Image alt texts — missing?',
+          '✅ Page speed — 70+ score?',
+          '✅ Mobile friendly — pass ஆச்சா?',
+          '✅ HTTPS — secure-ஆ இருக்கா?',
+          '✅ Duplicate content — same content multiple pages?'
+        ]
+      }
+    ],
+    example: '🎯 Audit Report Format: Issues list பண்ணி, Priority (High/Medium/Low) குடு. Client-கிட்ட இந்த report கொடுத்தா impressed ஆவாங்க!',
+    tools: [
+      { name: 'Ubersuggest Audit', type: 'free' },
+      { name: 'Screaming Frog', type: 'free' },
+      { name: 'Google Search Console', type: 'free' }
+    ],
+    task: '📌 Task: tnpsc-maths-pyq.netlify.app-ஐ Ubersuggest Audit-ல run பண்ணுங்க. Top 5 issues note பண்ணுங்க. Fix பண்ண என்ன steps தேவைன்னு எழுதுங்க.'
+  },
+  {
+    phase: 'practical',
+    day: 14,
+    title: 'Real Keyword Research + Ranking Strategy',
+    subtitle: 'TNPSC Niche Example',
+    badge: 'badge-practical',
+    story: `🗺️ கதை: Explorer-க்கு map தேவை. SEO-ல ranking strategy = map. இல்லன்னா random-ஆ எழுதி time waste. இன்னிக்கி full plan create பண்றோம்!`,
+    content: [
+      {
+        title: '🎯 TNPSC Niche Keyword Research',
+        items: [
+          'Seed: "TNPSC Group 4"',
+          'Low Competition Targets: "TNPSC Group 4 maths tricks Tamil", "TNPSC aptitude shortcuts Tamil", "TNPSC reasoning questions Tamil PDF"',
+          'Monthly search: 500–2000 (manageable)',
+          'Difficulty: Low (new site rank பண்ணலாம்)'
+        ]
+      },
+      {
+        title: '📅 3-Month Ranking Strategy',
+        items: [
+          'Month 1: 12 articles (3/week) — long-tail, informational',
+          'Month 2: 8 articles + start link building + Google Search Console monitor',
+          'Month 3: Update old articles + 5 new + guest posts try பண்ணு',
+          'Track: Google Search Console-ல impressions, clicks weekly பாரு'
+        ]
+      }
+    ],
+    example: '💡 Realistic Expectation: New blog-க்கு 3–6 months-ல first results வரும். Quit பண்ணாத! Consistency wins.',
+    tools: [
+      { name: 'Google Search Console', type: 'free' },
+      { name: 'Google Analytics (GA4)', type: 'free' }
+    ],
+    task: '📌 Task: உங்க blog-க்கு 10 target keywords list பண்ணுங்க. ஒவ்வொன்னுக்கும் article title decide பண்ணுங்க. 1-month content calendar create பண்ணுங்க.'
+  },
+
+  // ── FREELANCING ──
+  {
+    phase: 'freelance',
+    day: 15,
+    title: 'Fiverr + Upwork Account Setup',
+    subtitle: 'Profile-ஐ எப்படி optimize பண்றது?',
+    badge: 'badge-freelance',
+    story: `💼 கதை: Interview-க்கு போறப்போ suit போட்டுட்டு, resume ready-ஆ வருவோம். Fiverr/Upwork profile-உம் உங்க digital resume. First impression important!`,
+    content: [
+      {
+        title: '🟡 Fiverr Profile Setup',
+        items: [
+          'Professional photo (clear face, smile)',
+          'Title: "I will do On-Page SEO and keyword research for your website"',
+          'Description: Client pain point → உங்க solution → Results',
+          'Skills: SEO, Keyword Research, On-Page Optimization add பண்ணு',
+          'Gig packages: Basic ₹1500 / Standard ₹3500 / Premium ₹7000',
+          'Portfolio: 2–3 sample work add பண்ணு (fake client-க்கு free work பண்ணி add)'
+        ]
+      },
+      {
+        title: '🔵 Upwork Profile Setup',
+        items: [
+          'Title: "SEO Specialist | On-Page + Keyword Research | Tamil/English"',
+          'Hourly rate: Start $5–8/hr (ratings வந்தப்போ raise பண்ணு)',
+          'Overview: 200 words — experience, results, why hire you',
+          'Skills test pass பண்ணு (Upwork-ல free tests இருக்கு)',
+          'Portfolio projects add பண்ணு'
+        ]
+      }
+    ],
+    example: '✅ Gig Title Formula: "I will [specific task] for [specific niche] to [specific result]"\nExample: "I will do keyword research for your Tamil blog to increase Google traffic"',
+    tools: [
+      { name: 'Fiverr.com', type: 'free' },
+      { name: 'Upwork.com', type: 'free' },
+      { name: 'Canva (profile graphics)', type: 'free' }
+    ],
+    task: '📌 Task: Fiverr-ல account create பண்ணுங்க. ஒரு SEO gig draft பண்ணுங்க. Title, description, price decide பண்ணுங்க. Publish பண்றதுக்கு முன்னாடி save பண்ணுங்க.'
+  },
+  {
+    phase: 'freelance',
+    day: 16,
+    title: 'Client எப்படி கிடைக்கும்?',
+    subtitle: 'Local + Online Client Strategies',
+    badge: 'badge-freelance',
+    story: `🤝 கதை: First client-ஐ கிடைக்கறது கஷ்டமா தெரியும். ஆனா strategy இருந்தா easy! Divya first client-ஐ WhatsApp-ல கிடைச்சா. Vikram Instagram DM-ல கிடைச்சான். நீங்களும் கிடைக்குவீங்க!`,
+    content: [
+      {
+        title: '📍 Local Client Strategy (Cuddalore/Vridhachalam)',
+        items: [
+          'Coaching centers, tuition classes contact பண்ணுங்க',
+          'Local shops, restaurants Google Business profile set up offer பண்ணுங்க',
+          'Free audit offer: "உங்க website-ஐ analyze பண்றேன், free-ஆ"',
+          'Rotary club, business association meetings attend பண்ணுங்க'
+        ]
+      },
+      {
+        title: '🌐 Online Client Strategy',
+        items: [
+          'Facebook Groups: "Tamil Entrepreneurs", "Digital Marketing Tamil" — help பண்ணுங்க, sell பண்ணாத',
+          'LinkedIn: Profile create + daily content post',
+          'Instagram: Before/After results share பண்ணுங்க',
+          'Cold email: Business owners-கிட்ட personalized email அனுப்புங்க'
+        ]
+      },
+      {
+        title: '📧 Cold Outreach Template',
+        text: '"Hi [Name], I noticed your website doesn\'t rank on Google\'s first page for [keyword]. I can fix this. Free audit பண்ணி specific improvements சொல்றேன். Interested?"'
+      }
+    ],
+    example: '🎯 First Client Strategy: 5 local businesses-கிட்ட free audit offer பண்ணுங்க. 1 business-க்கு FREE work பண்ணுங்க. That becomes your portfolio + testimonial!',
+    tools: [
+      { name: 'Gmail', type: 'free' },
+      { name: 'LinkedIn', type: 'free' },
+      { name: 'WhatsApp Business', type: 'free' }
+    ],
+    task: '📌 Task: Cuddalore-ல 5 local businesses-ஓட names list பண்ணுங்க. Google-ல அவங்களை search பண்ணுங்க. Website இருக்கா? SEO issues என்னன்னு note பண்ணுங்க. Outreach plan create பண்ணுங்க.'
+  },
+  {
+    phase: 'freelance',
+    day: 17,
+    title: 'Portfolio + Pricing Strategy',
+    subtitle: 'Professional-ஆ Present பண்றது',
+    badge: 'badge-freelance',
+    story: `🎨 கதை: Artist-கிட்ட portfolio இல்லன்னா, யாரும் commission குடுக்க மாட்டாங்க. SEO freelancer-க்கும் portfolio must! இன்னிக்கி build பண்றோம்.`,
+    content: [
+      {
+        title: '📁 Portfolio Build பண்றது',
+        items: [
+          '3–5 case studies வேணும் (real or practice clients)',
+          'Each case study: Before SEO → After SEO results',
+          'Metrics: Traffic increase %, keyword rankings, conversions',
+          'Screenshot of Google Analytics, Search Console results',
+          'Free portfolio site: Notion, Carrd.co, Google Sites'
+        ]
+      },
+      {
+        title: '💰 Pricing Structure',
+        items: [
+          'Beginner (0–6 months): ₹5,000–₹15,000/project',
+          'Intermediate (6–18 months): ₹15,000–₹40,000/project',
+          'Advanced (18+ months): ₹40,000–₹1,00,000+/project',
+          'Monthly retainer: ₹8,000–₹25,000/month',
+          'Fiverr: $15–$50/gig (start)'
+        ]
+      },
+      {
+        title: '📋 Service Packages',
+        items: [
+          'Basic: Keyword research + On-page report',
+          'Standard: Above + Content optimization + Monthly tracking',
+          'Premium: Full SEO management (monthly)'
+        ]
+      }
+    ],
+    example: '📊 Case Study Format:\n"Client: Cuddalore Coaching Center\nProblem: Google-ல page 5-ல இருந்தாங்க\nSolution: On-page SEO + 3 blog posts/month\nResult: 3 months-ல page 1! Traffic 400% increase"',
+    tools: [
+      { name: 'Notion (portfolio)', type: 'free' },
+      { name: 'Carrd.co', type: 'free' },
+      { name: 'Canva (case study graphics)', type: 'free' }
+    ],
+    task: '📌 Task: உங்க TNPSC app-ஐ use பண்ணி ஒரு practice case study எழுதுங்க. App-ஓட SEO improvements என்ன பண்ணீங்கன்னு document பண்ணுங்க. That\'s your first portfolio piece!'
+  },
+  {
+    phase: 'freelance',
+    day: 18,
+    title: 'Real Client Work Flow',
+    subtitle: 'Onboarding to Delivery',
+    badge: 'badge-freelance',
+    story: `🏢 கதை: Client கிடைச்சுட்டான்! இப்போ என்ன பண்றது? Panic ஆகாத — clear process follow பண்ணா, professional-ஆ deliver பண்ணலாம்!`,
+    content: [
+      {
+        title: '📋 Client Onboarding',
+        items: [
+          'Requirement call/chat (30 min) — goals understand பண்ணுங்க',
+          'Website access (Google Search Console add பண்ணுங்க)',
+          'Scope of work document share பண்ணுங்க',
+          'Payment: 50% advance, 50% on delivery'
+        ]
+      },
+      {
+        title: '🔄 Monthly SEO Workflow',
+        items: [
+          'Week 1: Audit + Keyword research',
+          'Week 2: On-page fixes + content plan',
+          'Week 3: Content create/optimize',
+          'Week 4: Report + next month plan'
+        ]
+      },
+      {
+        title: '📊 Client Report',
+        items: [
+          'Traffic: This month vs last month',
+          'Rankings: Top 10 keyword positions',
+          'Issues fixed this month',
+          'Next month plan',
+          'Screenshots: Analytics, Search Console'
+        ]
+      }
+    ],
+    example: '📄 Simple Report Tool: Google Slides-ல monthly report template create பண்ணுங்க. Professional-ஆ இருக்கும், client happy ஆவாங்க!',
+    tools: [
+      { name: 'Google Slides (reports)', type: 'free' },
+      { name: 'Google Analytics GA4', type: 'free' },
+      { name: 'Trello (project management)', type: 'free' }
+    ],
+    task: '📌 Task: ஒரு simple client report template create பண்ணுங்க Google Slides-ல. 5 slides: Overview, Traffic, Rankings, Work Done, Next Steps.'
+  },
+
+  // ── DAILY PLAN ──
+  {
+    phase: 'daily',
+    day: 19,
+    title: 'Daily 1-Hour Learning Plan',
+    subtitle: 'Structured Daily Routine',
+    badge: 'badge-beginner',
+    story: `⏰ கதை: Athletes தினமும் practice பண்றாங்க — match day மட்டும் இல்ல. SEO-உம் அப்படித்தான். Daily 1 hour, 90 days = Freelancer level!`,
+    content: [
+      {
+        title: '⏰ Daily 1-Hour Schedule',
+        items: [
+          '0:00–0:15 — Read: 1 SEO article (Moz, Search Engine Journal, Neil Patel)',
+          '0:15–0:30 — Practice: Tool use or website analyze',
+          '0:30–0:45 — Create: Blog post writing or keyword research',
+          '0:45–1:00 — Review: Yesterday\'s task complete பண்ணுங்க'
+        ]
+      },
+      {
+        title: '📅 Weekly Targets',
+        items: [
+          'Monday: New concept learn + notes',
+          'Tuesday: Tool practice',
+          'Wednesday: Content write (blog)',
+          'Thursday: Competitor analysis',
+          'Friday: Apply learnings to own site',
+          'Saturday: Week review + freelance profile update',
+          'Sunday: Rest + next week plan'
+        ]
+      },
+      {
+        title: '📊 30-60-90 Day Goals',
+        items: [
+          '30 days: All basics + tools comfortable',
+          '60 days: Own blog + first rankings',
+          '90 days: First freelance client + ₹5,000+ earned'
+        ]
+      }
+    ],
+    example: '🔥 Free Learning Resources:\n• Neil Patel blog (neilpatel.com)\n• Moz Beginner\'s Guide (moz.com/beginners-guide-to-seo)\n• Ahrefs YouTube channel\n• Google Search Central (Tamil subtitles available!)',
+    tools: [
+      { name: 'Notion (notes)', type: 'free' },
+      { name: 'Google Calendar', type: 'free' }
+    ],
+    task: '📌 Final Task: Phone-ல daily alarm set பண்ணுங்க — SEO Learning time. Notion-ல ஒரு tracker page create பண்ணுங்க. 30 days complete பண்ணா, ₹5000+ earn பண்ண முடியும்!'
+  }
+];
+
+let currentPhase = 'beginner';
+let completed = new Set(JSON.parse(localStorage.getItem('seoCompleted') || '[]'));
+
+function saveCompleted() {
+  localStorage.setItem('seoCompleted', JSON.stringify([...completed]));
+}
+
+function renderTabs() {
+  const container = document.getElementById('tabsRow');
+  container.innerHTML = phases.map(p => `
+    <div class="tab ${p.id === currentPhase ? 'active' : ''}" onclick="switchPhase('${p.id}')">${p.label}</div>
+  `).join('');
+}
+
+function switchPhase(phaseId) {
+  currentPhase = phaseId;
+  renderTabs();
+  renderContent();
+  window.scrollTo(0, 0);
+}
+
+function renderContent() {
+  const phaseDays = days.filter(d => d.phase === currentPhase);
+  const container = document.getElementById('courseContent');
+
+  const phaseInfo = phases.find(p => p.id === currentPhase);
+  let html = `
+    <div class="welcome-card">
+      <div class="welcome-emoji">${phaseEmoji(currentPhase)}</div>
+      <h1>${phaseInfo.label} <span>Phase</span></h1>
+      <p>${phaseDesc(currentPhase)}</p>
+      <div class="stats-row">
+        <div class="stat-box"><div class="num">${phaseDays.length}</div><div class="lbl">Days</div></div>
+        <div class="stat-box"><div class="num">${phaseDays.filter(d => completed.has(d.day)).length}</div><div class="lbl">Done</div></div>
+        <div class="stat-box"><div class="num">${Math.round(phaseDays.filter(d=>completed.has(d.day)).length/phaseDays.length*100)||0}%</div><div class="lbl">Progress</div></div>
+      </div>
+    </div>
+  `;
+
+  phaseDays.forEach(day => {
+    const isDone = completed.has(day.day);
+    html += `
+      <div class="day-card" id="card-${day.day}">
+        <div class="day-header" onclick="toggleDay(${day.day})">
+          <div class="day-badge" style="background:${isDone ? 'rgba(16,185,129,0.15)' : 'rgba(0,198,255,0.1)'}; color:${isDone ? '#10b981' : '#00c6ff'}">
+            <span style="font-size:0.55rem">${isDone ? '✅' : 'DAY'}</span>
+            <span class="num">${day.day}</span>
+          </div>
+          <div class="day-meta">
+            <div class="day-title">${day.title}</div>
+            <div class="day-subtitle">${day.subtitle} &nbsp; <span class="badge ${day.badge}">${badgeLabel(day.badge)}</span></div>
+          </div>
+          <div class="day-toggle" id="toggle-${day.day}">▾</div>
+        </div>
+        <div class="day-body" id="body-${day.day}">
+          <div class="story-box">
+            <span class="story-icon">📖</span>
+            ${day.story}
+          </div>
+          ${day.content.map(block => `
+            <div class="lesson-block">
+              <h3>✦ ${block.title}</h3>
+              ${block.text ? `<p>${block.text.replace(/\n/g,'<br>')}</p>` : ''}
+              ${block.items ? `<ul>${block.items.map(i=>`<li>${i}</li>`).join('')}</ul>` : ''}
+            </div>
+          `).join('')}
+          ${day.example ? `<div class="example-box"><strong>💡 Real Example:</strong><br>${day.example.replace(/\n/g,'<br>')}</div>` : ''}
+          ${day.tools.length > 0 ? `
+            <div class="lesson-block">
+              <h3>🛠️ Tools</h3>
+              <div class="tools-wrap">
+                ${day.tools.map(t => `<span class="tool-chip tool-${t.type}">${t.name} (${t.type === 'free' ? 'Free' : 'Paid'})</span>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+          <div class="task-box">
+            <div class="task-title">🎯 Day ${day.day} Task</div>
+            <p>${day.task}</p>
+          </div>
+          <div class="doubt-box">
+            <p>🤔 Doubt இருந்தா? இந்த lesson பத்தி என்னோட chat-ல கேளுங்க. Explain பண்றேன்!</p>
+          </div>
+          <button class="complete-btn ${isDone ? 'done' : 'pending'}" onclick="toggleComplete(${day.day})">
+            ${isDone ? '✅ Completed!' : '⬜ Mark as Complete'}
+          </button>
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+  updateProgress();
+}
+
+function phaseEmoji(id) {
+  const map = { beginner:'🟢', intermediate:'🟡', advanced:'🔴', practical:'🔵', freelance:'💜', daily:'📅' };
+  return map[id] || '⭐';
+}
+
+function phaseDesc(id) {
+  const map = {
+    beginner: 'SEO basics கத்துக்கோம். Search engine எப்படி work ஆகுதுன்னு தெரிஞ்சுக்கோம். Foundation strong-ஆ இருந்தா, மத்தது easy!',
+    intermediate: 'Tools use பண்ணி real keyword research, competitor analysis, on-page SEO full-ஆ practice பண்றோம்.',
+    advanced: 'Backlinks, content strategy, Local SEO — இங்க client results deliver பண்றதுக்கு தேவையான skills கத்துக்கோம்.',
+    practical: 'Real projects பண்றோம். Blog create, audit பண்ணுவோம். Portfolio ready ஆகும்!',
+    freelance: 'Client கிடைக்கறது, pricing, workflow — freelancer-ஆ income earn பண்றது கத்துக்கோம்.',
+    daily: 'Daily routine, weekly targets, 90-day plan — consistency-ஆ follow பண்ணா success guaranteed!'
+  };
+  return map[id] || '';
+}
+
+function badgeLabel(cls) {
+  const map = { 'badge-beginner':'Beginner','badge-intermediate':'Intermediate','badge-advanced':'Advanced','badge-practical':'Project','badge-freelance':'Freelance' };
+  return map[cls] || 'Lesson';
+}
+
+function toggleDay(dayNum) {
+  const body = document.getElementById(`body-${dayNum}`);
+  const toggle = document.getElementById(`toggle-${dayNum}`);
+  const isOpen = body.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.day-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.day-toggle').forEach(t => t.classList.remove('open'));
+  if (!isOpen) {
+    body.classList.add('open');
+    toggle.classList.add('open');
+  }
+}
+
+function toggleComplete(dayNum) {
+  if (completed.has(dayNum)) {
+    completed.delete(dayNum);
+  } else {
+    completed.add(dayNum);
+  }
+  saveCompleted();
+  renderContent();
+  // Reopen the card
+  setTimeout(() => {
+    const body = document.getElementById(`body-${dayNum}`);
+    const toggle = document.getElementById(`toggle-${dayNum}`);
+    if (body) { body.classList.add('open'); toggle.classList.add('open'); }
+  }, 50);
+}
+
+function updateProgress() {
+  const total = days.length;
+  const done = completed.size;
+  const pct = Math.round(done / total * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${done} / ${total} days completed (${pct}%)`;
+}
+
+function nextPhase() {
+  const idx = phases.findIndex(p => p.id === currentPhase);
+  if (idx < phases.length - 1) switchPhase(phases[idx + 1].id);
+}
+
+function prevPhase() {
+  const idx = phases.findIndex(p => p.id === currentPhase);
+  if (idx > 0) switchPhase(phases[idx - 1].id);
+}
+
+// Init
+renderTabs();
+renderContent();
+// Auto-open first day
+setTimeout(() => {
+  const firstDay = days.find(d => d.phase === currentPhase);
+  if (firstDay) toggleDay(firstDay.day);
+}, 100);
+</script>
+</body>
+</html>
